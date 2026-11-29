@@ -29,10 +29,24 @@ git tag v0.0.x
 
 Claude がPCのフォルダで git を使う場合の注意：
 - 先に `device_request_delete_permission` でこのフォルダの削除許可をもらう（無いと git が `.lock` を消せず失敗する）
-- コミット作成者は `-c user.name="TK" -c user.email="tom@toms-pc.local"` を付ける
+- コミット作成者はPCの git 設定（`user.name` / `user.email`）に合わせる。メールアドレスなどをドキュメントに書かない
 - ファイルを書き込んだら `wc -c` や `grep` で中身が新しくなったことを確かめてからコミットする（v0.0.2 で古い内容が書き込まれたことがある）
 
-## 4. 公開（ユーザーがPCで実行）
+## 4. 公開前のセキュリティ確認
+
+リポジトリは Public。次のものはコミットしない（`.gitignore` で除外済み）。
+
+- トークン・パスワード・APIキー（`deploy.html` に入力するPATを含む）
+- `deploy.html`（トークン入力用のローカルツール。Pages で公開しない）
+- 子どもの名前や家族の予定など個人情報、PCのユーザー名を含むパス
+
+コミット前の確認：
+
+```
+git grep -n -I -E "ghp_|github_pat_|password|secret|/Users/" -- . ":!tools/check.mjs"
+```
+
+## 5. 公開（ユーザーがPCで実行）
 
 ```
 cd ~/Claude/Projects/calendar-master && git push origin main --tags

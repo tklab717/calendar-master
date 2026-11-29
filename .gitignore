@@ -1,0 +1,22 @@
+# トークン入力用のローカルツール（Pagesで公開しない）
+deploy.html
+
+# 秘密情報
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+*token*
+*.local.*
+
+# Claude / エディタのローカル設定
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# OS・ツールの生成物
+.DS_Store
+Thumbs.db
+node_modules/

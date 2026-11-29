@@ -9,7 +9,7 @@
 |---|---|---|
 | `index.html` | アプリ本体 | 必要 |
 | `README.md` / `CHANGELOG.md` | 説明と変更履歴 | 任意 |
-| `deploy.html` | ブラウザからGitHubへ反映するローカル用ツール | 不要 |
+| `deploy.html` | ブラウザからGitHubへ反映するローカル用ツール | 上げない（`.gitignore` で除外） |
 
 ## 公開の手順（GitHub Pages）
 
